@@ -82,7 +82,7 @@ class handDetector():
                             img,
                             (cx, cy),
                             5,
-                            (255, 0, 255),
+                            (0, 0, 255),
                             cv2.FILLED
                         )
 
@@ -113,7 +113,7 @@ class handDetector():
             cv2.line(img,
                      (x1, y1),
                      (x2, y2),
-                     (0, 0, 255),
+                     (0, 255, 0),
                      2
                      )
 
