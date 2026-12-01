@@ -172,6 +172,19 @@ wheels = [
 ]
 
 [[package]]
+name = "cvzone"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "opencv-python" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/82/bd/68c6fcd69c646e5037ccc0d219d4347f76ca232b56b0af7ccd6fb6549b9c/cvzone-2.0.0.tar.gz", hash = "sha256:24c27e6d41eda8765f6f78c4c2f26541788974ea735d07bb6ebb8fc8816c09a7", size = 26498, upload-time = "2026-06-08T10:59:13.224Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bc/36/88528293557854b391a777514b37a071f4c61fa65de963a86aec0b0e930c/cvzone-2.0.0-py3-none-any.whl", hash = "sha256:ec382afa5f6cb32d176b493a74f22781c9ba89caedeeffb147cfac26024a8f22", size = 27495, upload-time = "2026-06-08T10:59:12.13Z" },
+]
+
+[[package]]
 name = "cycler"
 version = "0.12.1"
 source = { registry = "https://pypi.org/simple" }
@@ -247,6 +260,7 @@ name = "handtracking"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "cvzone" },
     { name = "mediapipe" },
     { name = "opencv-python" },
     { name = "pycaw" },
@@ -254,6 +268,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cvzone", specifier = ">=2.0.0" },
     { name = "mediapipe", specifier = ">=1.2.3" },
     { name = "opencv-python", specifier = ">=5.1.0.95" },
     { name = "pycaw", specifier = ">=20260927" },
