@@ -10,7 +10,7 @@ cap.set(4, 480)
 
 model = YOLO('../Yolo_Weights/yolo26n.pt')
 
-classFile = 'coco.names'
+classFile = '../coco.names'
 with open(classFile, 'rt') as f:
     classNames = f.read().rstrip('\n').split('\n')
 

@@ -5,20 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="92927992-49e4-4329-890a-c521a1f9212c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/bikes.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/cars.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/motorbikes.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/people.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/ppe-1.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/ppe-2.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/Videos/ppe-3.mp4" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/yoloWebCam/coco.names" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/yoloWebCam/yoloVideo.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/yoloWebCam/yoloWebcam.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ObjectDetection/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ObjectDetection/runningYolo/yoloBasics.py" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/runningYolo/yoloBasics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ObjectDetection/runningYolo/yolov8n.pt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/yoloWebCam/coco.names" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/coco.names" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/yoloWebCam/yoloWebcam.py" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/yoloWebCam/yoloWebcam.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,11 +66,11 @@
       <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\ObjectDetection" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\ObjectDetection" />
       <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\ObjectDetection\yoloWebCam" />
       <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\ObjectDetection\Yolo_Weights" />
       <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\HandTracking" />
       <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs" />
-      <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\Hand_Tracking" />
     </key>
   </component>
   <component name="RunManager" selected="Python.yoloWebcam">
