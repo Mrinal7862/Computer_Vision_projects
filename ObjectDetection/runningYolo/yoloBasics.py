@@ -1,8 +1,10 @@
 from ultralytics import YOLO
 import cv2
 
-model = YOLO('yolov8n.pt')
-results = model("images/1.png", conf=0.5, verbose=True)
+# yolo model depends on the system nano is preferred to be lightest model
+model = YOLO('../Yolo_Weights/yolo26n.pt')
+
+results = model("images/3.png", conf=0.5, verbose=True)
 
 annotatedImage = results[0].plot()
 cv2.namedWindow('Yolo Detection', cv2.WINDOW_NORMAL)
