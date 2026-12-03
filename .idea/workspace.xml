@@ -5,12 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="92927992-49e4-4329-890a-c521a1f9212c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/coco.names" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/frozen_inference_graph.pb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/lena.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ObjectDetection/ssd_mobilenet_v3_large_coco_2020_01_14.pbtxt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ObjectDetection/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ObjectDetection/runningYolo/images/1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ObjectDetection/runningYolo/images/2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ObjectDetection/runningYolo/images/3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ObjectDetection/runningYolo/yoloBasics.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/coco.names" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/frozen_inference_graph.pb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/pyproject.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/ssd_mobilenet_v3_large_coco_2020_01_14.pbtxt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ObjectDetection/uv.lock" beforeDir="false" afterPath="$PROJECT_DIR$/ObjectDetection/uv.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,6 +55,7 @@
     "Python.Virtual_Drag.executor": "Run",
     "Python.VolumeControl.executor": "Run",
     "Python.main.executor": "Run",
+    "Python.yoloBasics.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
