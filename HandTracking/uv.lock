@@ -12,6 +12,30 @@ wheels = [
 ]
 
 [[package]]
+name = "autopy"
+version = "4.0.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3e/18/f14472545fb0de4f8efe24948696e74b97155b8947354833e9fa8af8e35d/autopy-4.0.2.tar.gz", hash = "sha256:537b28544d6a25fbc38c450ca5164a5b4b4ff6b860748e982e84ff6fd48c2c96", size = 45682, upload-time = "2026-08-31T23:14:09.762Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bc/26/7b5270ff9ae7728b21cc2ef3301d9fd1846fda4cbdc1bd3c6403bdc6ff7b/autopy-4.0.2-cp313-cp313-macosx_10_12_x86_64.whl", hash = "sha256:a56d8e86e88aa4f57b49150a1b2d5f6f0fdb557bf93f51eb187dab16f73816d4", size = 2998526, upload-time = "2026-08-31T23:14:07.203Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/7c/e14d5a8d8974a1d82b82a8a920f0dd0fe363f9dc31ff67175c58cc90bd3c/autopy-4.0.2-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:6b41a7a9ae63c4a278ca1a3511321e60a05711b05554e41b2c4141bcbe1a44f1", size = 2896333, upload-time = "2026-08-31T23:14:01.768Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/b8/97b0da8a5d8c5a8d4786eaa3d906dc340b2436d7bde53a1b24f3a0426d57/autopy-4.0.2-cp313-cp313-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:acfe7e42b83e3396ec0695cbc2cedd7adeed089f1356fdec1346be72a786be0c", size = 3386160, upload-time = "2026-08-31T23:13:36.1Z" },
+    { url = "https://files.pythonhosted.org/packages/67/73/b502980d4518f0ae481d33386d4cfdf31723600e03d4fb7d448f6b97ebdc/autopy-4.0.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:215c9f65532c9fb94a106fbf887789d9940575955c919665794503abf2c1283e", size = 3150085, upload-time = "2026-08-31T23:13:50.027Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/e2/2ea4d2b54f2ba42ec6afc91d73d7ba2f65f357f56c1b0c9f86bcfc928385/autopy-4.0.2-cp313-cp313-win_amd64.whl", hash = "sha256:14facf77bb4f2e976d91dc532bacd8ca3a6f854551d7d2ff606aa8e10cb1d5d5", size = 2605361, upload-time = "2026-08-31T23:14:14.423Z" },
+    { url = "https://files.pythonhosted.org/packages/29/09/da13d6709e107f287697cae0594e52e8cb356f4831499c352e49c5c832c9/autopy-4.0.2-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:5a23c0f3cbfdf033722d666ec247f34bd0014a717e12189d73aa2a0001899242", size = 2996111, upload-time = "2026-08-31T23:14:08.564Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/ad/3371c71bd9a0c25981b2d63a3ba312d322b284336595201e1403223ba62c/autopy-4.0.2-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:c774f6d5b37c800363c0ebd10c732f8df6229f3e71cd5614aed160c2037be6e7", size = 2891678, upload-time = "2026-08-31T23:14:02.989Z" },
+    { url = "https://files.pythonhosted.org/packages/71/83/81dc039f06cf976a8774ac0e8fe3ca33ef44608ea286b89c47b02d10c2d8/autopy-4.0.2-cp314-cp314-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:d07aa927cf5e527816e3a4092be762ea52d709b1dcc6e9fd0dde8b020bb2b434", size = 3386143, upload-time = "2026-08-31T23:13:37.387Z" },
+    { url = "https://files.pythonhosted.org/packages/14/c4/4e2898dd9742e7c311688dff402ef89e010c4c3239ff1f6c8b4212ab4d7d/autopy-4.0.2-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:059d921c50e98509e16cb72f44db142be0a0ac41ae83f696cf18a199468dd1a7", size = 3149434, upload-time = "2026-08-31T23:13:51.392Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/70/03b9d2e6d61cae3e83cba4621b6b6d61c9afc6556c32cca8d08d5ac383d0/autopy-4.0.2-cp314-cp314-win_amd64.whl", hash = "sha256:5e1908aa20fb2e47299b9af05a27fc64085092ea50391905383c823582f75f87", size = 2604484, upload-time = "2026-08-31T23:14:15.564Z" },
+    { url = "https://files.pythonhosted.org/packages/29/4c/bfc7387ce5dbf1150cc12678eef111cca8250ac9f454a18a72e2c5e731d4/autopy-4.0.2-cp314-cp314t-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:eec910ea88a1271b3788e61eccda54cb1ea5aabc44fdd95e65073274a31c3664", size = 3383964, upload-time = "2026-08-31T23:13:38.896Z" },
+    { url = "https://files.pythonhosted.org/packages/02/e3/ac99b52493e77648fc4df831a353f4a5820dcbd96518dec2a4202076e13c/autopy-4.0.2-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:d30a8d5f31d0d4b8844cf2ac94228c434eef239ce720d686e0477de4bac413cf", size = 3151474, upload-time = "2026-08-31T23:13:52.678Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/7d/f187f1a53bed3cc8d882719bec3269f68ef472fbc822c49ce0ad5b06c233/autopy-4.0.2-cp315-cp315-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:da1569b95c4af63b263c41ce9c7abf54504f36ddafd39233fea7e0b17fdead94", size = 3386058, upload-time = "2026-08-31T23:13:40.269Z" },
+    { url = "https://files.pythonhosted.org/packages/be/6c/c432c90f7bd155cdb1297496d259d4a23385e2066981f7e86497967e34f3/autopy-4.0.2-cp315-cp315-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:302be7d5a88977d9e417a79f103832d932c619f02bf40be73c0f852cf4c6b4d0", size = 3149264, upload-time = "2026-08-31T23:13:53.936Z" },
+    { url = "https://files.pythonhosted.org/packages/91/e9/e74f4ca8d24da218888adb5e2a1a5242093cf0d71981508969aed96eaafc/autopy-4.0.2-cp315-cp315t-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:47c28a273e067c472a70661b12d31f9294782021da9f3df19007677dd51712c9", size = 3384215, upload-time = "2026-08-31T23:13:41.455Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/68/e2cda20390814636dfeefd52b24dcddaf5acae554a8bcfcf74021ab4cd55/autopy-4.0.2-cp315-cp315t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:d9be6c0119ca0181f3dde1653777d118c2c3a60904f0ec951f59c9acee141289", size = 3151257, upload-time = "2026-08-31T23:13:55.203Z" },
+]
+
+[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -260,6 +284,7 @@ name = "handtracking"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "autopy" },
     { name = "cvzone" },
     { name = "mediapipe" },
     { name = "opencv-python" },
@@ -268,6 +293,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "autopy", specifier = ">=4.0.2" },
     { name = "cvzone", specifier = ">=2.0.0" },
     { name = "mediapipe", specifier = ">=1.2.3" },
     { name = "opencv-python", specifier = ">=5.1.0.95" },
