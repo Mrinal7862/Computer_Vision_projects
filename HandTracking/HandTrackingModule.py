@@ -1,4 +1,3 @@
-
 import cv2
 import mediapipe as mp
 import time
@@ -8,13 +7,7 @@ import numpy as np
 
 class handDetector:
 
-    # ==========================================================
-    # STEP 1: DEFINE HAND SKELETON CONNECTIONS
-    # ==========================================================
-    # MediaPipe detects 21 landmarks on a hand.
-    # These pairs define which landmarks should be connected
-    # to visualize the hand skeleton.
-
+    # Step 1: Define hand skeleton connections
     HAND_CONNECTIONS = [
         (0, 1), (1, 2), (2, 3), (3, 4),
         (0, 5), (5, 6), (6, 7), (7, 8),
@@ -24,12 +17,7 @@ class handDetector:
         (0, 17)
     ]
 
-    # ==========================================================
-    # STEP 2: INITIALIZE THE HAND DETECTOR
-    # ==========================================================
-    # This constructor initializes MediaPipe Hand Landmarker.
-    # It also stores configuration settings and drawing styles.
-
+    # Step 2: Initialize the hand detector
     def __init__(
         self,
         mode=False,
@@ -39,12 +27,11 @@ class handDetector:
         modelPath="hand_landmarker.task"
     ):
 
-        # Store configuration parameters
         self.maxHands = max_hands
         self.detectionCon = detectionCon
         self.trackCon = trackCon
 
-        # Initialize MediaPipe Tasks components
+        # Initialize MediaPipe Tasks
         BaseOptions = mp.tasks.BaseOptions
         HandLandmarker = mp.tasks.vision.HandLandmarker
         HandLandmarkerOptions = mp.tasks.vision.HandLandmarkerOptions
@@ -62,76 +49,53 @@ class handDetector:
             min_tracking_confidence=self.trackCon
         )
 
-        # Create the MediaPipe detector
         self.detector = HandLandmarker.create_from_options(options)
 
-        # Store detection results
         self.results = None
-
-        # VIDEO mode requires increasing timestamps
         self.timestamp = 0
 
-        # Variables for FPS calculation
+        # FPS variables
         self.pTime = 0
         self.cTime = 0
 
-        # Visualization colors (BGR format)
-        self.lineColor = (255, 255, 255)   # White
-        self.dotColor = (255, 0, 255)      # Purple
-        self.wristColor = (255, 0, 255)    # Purple
+        # Drawing colors (BGR format)
+        self.lineColor = (255, 255, 255)
+        self.dotColor = (255, 0, 255)
+        self.wristColor = (255, 0, 255)
 
         # Drawing settings
         self.lineThickness = 1
         self.dotRadius = 2
         self.wristRadius = 4
 
-    # ==========================================================
-    # STEP 3: DETECT HANDS
-    # ==========================================================
-    # Input: Webcam frame
-    # Output: Frame with hand visualization
-    #
-    # This function:
-    # 1. Converts BGR image to RGB.
-    # 2. Converts the image into MediaPipe format.
-    # 3. Detects hands using MediaPipe.
-    # 4. Draws landmarks and skeleton connections.
+    # Step 3: Detect hands from the input image
+    def findHands(self, img, draw=True, drawBox=False):
 
-    def findHands(
-        self,
-        img,
-        draw=True,
-        drawBox=False,
-        drawLabel=True
-    ):
-
-        # OpenCV uses BGR, MediaPipe expects RGB
+        # Convert BGR image to RGB
         imgRGB = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
-        # Convert image to MediaPipe format
+        # Convert image into MediaPipe format
         mpImage = mp.Image(
             image_format=mp.ImageFormat.SRGB,
             data=imgRGB
         )
 
-        # Generate an increasing timestamp in milliseconds
+        # Generate increasing timestamp in milliseconds
         self.timestamp = max(
             self.timestamp + 1,
             int(time.time() * 1000)
         )
 
-        # Run hand detection
+        # Perform hand detection
         self.results = self.detector.detect_for_video(
             mpImage,
             self.timestamp
         )
 
-        # Check whether any hand was detected
+        # Check if hands are detected
         if self.results.hand_landmarks:
 
-            for handNo, hand_landmarks in enumerate(
-                self.results.hand_landmarks
-            ):
+            for hand_landmarks in self.results.hand_landmarks:
 
                 if draw:
 
@@ -144,21 +108,13 @@ class handDetector:
                     # Highlight wrist
                     self.drawWrist(img, hand_landmarks)
 
-                    # Optional bounding box
+                    # Draw bounding box if enabled
                     if drawBox:
                         self.drawBox(img, hand_landmarks)
 
-                    # Optional handedness label
-                    if drawLabel:
-                        self.drawLabel(img, handNo)
-
         return img
 
-    # ==========================================================
-    # STEP 4: DRAW HAND SKELETON CONNECTIONS
-    # ==========================================================
-    # Connects important hand landmarks using OpenCV lines.
-
+    # Step 4: Draw hand skeleton connections
     def connectPoints(self, img, hand_landmarks):
 
         h, w, _ = img.shape
@@ -184,11 +140,7 @@ class handDetector:
                 cv2.LINE_AA
             )
 
-    # ==========================================================
-    # STEP 5: DRAW LANDMARK POINTS
-    # ==========================================================
-    # Draws a small circle at each of the 21 hand landmarks.
-
+    # Step 5: Draw all 21 hand landmarks
     def drawLandmarks(self, img, hand_landmarks):
 
         h, w, _ = img.shape
@@ -207,15 +159,10 @@ class handDetector:
                 cv2.LINE_AA
             )
 
-    # ==========================================================
-    # STEP 6: HIGHLIGHT THE WRIST
-    # ==========================================================
-    # Landmark 0 represents the wrist.
-
+    # Step 6: Highlight the wrist (landmark 0)
     def drawWrist(self, img, hand_landmarks):
 
         h, w, _ = img.shape
-
         wrist = hand_landmarks[0]
 
         cx = int(wrist.x * w)
@@ -230,45 +177,7 @@ class handDetector:
             cv2.LINE_AA
         )
 
-    # ==========================================================
-    # STEP 7: DISPLAY HAND LABEL
-    # ==========================================================
-    # Uses MediaPipe handedness classification to identify
-    # whether the detected hand is Left or Right.
-
-    def drawLabel(self, img, handNo):
-
-        if self.results and self.results.handedness:
-
-            handedness = self.results.handedness[handNo][0]
-
-            label = handedness.category_name
-
-            h, w, _ = img.shape
-
-            landmarks = self.results.hand_landmarks[handNo]
-
-            # Find the top-left position of the hand
-            x = int(min(lm.x for lm in landmarks) * w)
-            y = int(min(lm.y for lm in landmarks) * h) - 15
-
-            cv2.putText(
-                img,
-                label,
-                (x, max(y, 25)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
-                self.dotColor,
-                2,
-                cv2.LINE_AA
-            )
-
-    # ==========================================================
-    # STEP 8: DRAW HAND BOUNDING BOX
-    # ==========================================================
-    # Finds the minimum and maximum X/Y coordinates
-    # and creates a rectangle around the detected hand.
-
+    # Step 7: Draw a bounding box around the hand
     def drawBox(self, img, hand_landmarks):
 
         h, w, _ = img.shape
@@ -287,17 +196,7 @@ class handDetector:
             1
         )
 
-    # ==========================================================
-    # STEP 9: EXTRACT HAND LANDMARK COORDINATES
-    # ==========================================================
-    # Returns a list containing:
-    # [Landmark ID, X-coordinate, Y-coordinate, Z-coordinate]
-    #
-    # Example:
-    # [8, 320, 150, -0.02]
-    #
-    # Landmark 8 = Index finger tip.
-
+    # Step 8: Extract hand landmark coordinates
     def findPosition(self, img, handNo=0):
 
         lmList = []
@@ -307,12 +206,11 @@ class handDetector:
             if 0 <= handNo < len(self.results.hand_landmarks):
 
                 hand = self.results.hand_landmarks[handNo]
-
                 h, w, _ = img.shape
 
                 for id, landmark in enumerate(hand):
 
-                    # Convert normalized coordinates to pixels
+                    # Convert normalized coordinates into pixels
                     cx = int(landmark.x * w)
                     cy = int(landmark.y * h)
 
@@ -325,17 +223,7 @@ class handDetector:
 
         return lmList
 
-    # ==========================================================
-    # STEP 10: DETECT WHICH FINGERS ARE UP
-    # ==========================================================
-    # Returns a list of 0s and 1s.
-    #
-    # 1 = Finger is UP
-    # 0 = Finger is DOWN
-    #
-    # Output order:
-    # [Thumb, Index, Middle, Ring, Pinky]
-
+    # Step 9: Detect which fingers are up
     def fingersUp(self, handNo=0):
 
         fingers = []
@@ -348,14 +236,13 @@ class handDetector:
 
         lmList = self.results.hand_landmarks[handNo]
 
-        # Thumb detection using X coordinates
-        # This basic comparison assumes a suitable palm orientation
+        # Detect thumb using X coordinates
         if lmList[4].x > lmList[3].x:
             fingers.append(1)
         else:
             fingers.append(0)
 
-        # Finger detection using Y coordinates
+        # Detect other fingers using Y coordinates
         tipIds = [8, 12, 16, 20]
 
         for tipId in tipIds:
@@ -368,23 +255,8 @@ class handDetector:
 
         return fingers
 
-    # ==========================================================
-    # STEP 11: CALCULATE DISTANCE BETWEEN TWO LANDMARKS
-    # ==========================================================
-    # Uses Euclidean distance to calculate the distance
-    # between two selected landmarks.
-    #
-    # Also calculates their midpoint and optionally
-    # visualizes both points and the connecting line.
-
-    def findDistance(
-        self,
-        p1,
-        p2,
-        img=None,
-        handNo=0,
-        draw=True
-    ):
+    # Step 10: Calculate distance between two landmarks
+    def findDistance(self, p1, p2, img=None, handNo=0, draw=True):
 
         if img is None:
             return 0, None, img
@@ -410,7 +282,6 @@ class handDetector:
 
         if draw:
 
-            # Connect both landmarks
             cv2.line(
                 img,
                 (x1, y1),
@@ -420,42 +291,13 @@ class handDetector:
                 cv2.LINE_AA
             )
 
-            # Highlight first point
-            cv2.circle(
-                img,
-                (x1, y1),
-                5,
-                (255, 0, 255),
-                cv2.FILLED
-            )
+            cv2.circle(img, (x1, y1), 5, (255, 0, 255), cv2.FILLED)
+            cv2.circle(img, (x2, y2), 5, (255, 0, 255), cv2.FILLED)
+            cv2.circle(img, (cx, cy), 6, (255, 0, 255), cv2.FILLED, cv2.LINE_AA)
 
-            # Highlight second point
-            cv2.circle(
-                img,
-                (x2, y2),
-                5,
-                (255, 0, 255),
-                cv2.FILLED
-            )
+        return length, img, [x1, y1, x2, y2, cx, cy]
 
-            # Highlight midpoint
-            cv2.circle(
-                img,
-                (cx, cy),
-                6,
-                (255, 0, 255),
-                cv2.FILLED,
-                cv2.LINE_AA
-            )
-
-        return length, (cx, cy), img
-
-    # ==========================================================
-    # STEP 12: CALCULATE AND DISPLAY FPS
-    # ==========================================================
-    # FPS = Frames Per Second
-    # Measures how many frames are processed per second.
-
+    # Step 11: Calculate and display FPS
     def findFPS(self, img):
 
         self.cTime = time.time()
@@ -480,11 +322,6 @@ class handDetector:
 
         return fps
 
-    # ==========================================================
-    # STEP 13: RELEASE MEDIA PIPE RESOURCES
-    # ==========================================================
-    # Call this method when the application exits.
-
+    # Step 12: Release MediaPipe resources
     def close(self):
-
         self.detector.close()
