@@ -1,262 +1,203 @@
-# 🖱️ Virtual Mouse Using Hand Tracking
+# 🖱️ AI Virtual Mouse Using Computer Vision
 
-A computer vision project that aims to control the computer mouse using real-time hand gestures through a webcam.
+A touchless mouse control system built using **Python, OpenCV, MediaPipe, and AutoPy**. This project uses real-time hand tracking and finger gestures to control the computer mouse through a webcam.
 
-The project uses **Python, OpenCV, NumPy, MediaPipe Hand Tracking, and AutoPy** to detect hand landmarks and translate finger movements into mouse actions.
+The goal is to explore how computer vision can make human-computer interaction more natural, accessible, and interactive.
 
-> **Project Status:** Initial Setup / Development  
-> Mouse movement and clicking logic are yet to be implemented.
+## 🚀 Features
 
----
+- **Real-Time Hand Tracking:** Detects and tracks hand landmarks using MediaPipe.
+- **21 Hand Landmarks:** Identifies key points across the hand and fingers.
+- **Gesture Recognition:** Detects which fingers are raised.
+- **Cursor Movement:** Moves the mouse cursor using the index fingertip.
+- **Frame Reduction:** Defines an active region to improve cursor control.
+- **Coordinate Mapping:** Maps webcam coordinates to screen coordinates.
+- **Cursor Smoothening:** Reduces unwanted cursor movement and jitter.
+- **Mouse Clicking:** Uses the distance between the index and middle fingertips to detect a click gesture.
+- **FPS Counter:** Displays real-time processing performance.
 
-## 📌 1. Project Overview
-
-The objective of this project is to develop a virtual mouse that allows users to interact with their computer without physically touching a mouse.
-
-The webcam captures hand movements, and the hand-tracking module identifies important landmarks on the hand. These landmarks will later be used to control the mouse pointer and perform clicking operations.
-
-### Planned Features
-
-- Real-time hand detection.
-- Hand landmark identification.
-- Index finger-based mouse movement.
-- Smooth mouse pointer movement.
-- Index and middle finger-based clicking mode.
-- Distance-based click detection.
-- Real-time FPS monitoring.
-
----
-
-## 🛠️ 2. Technologies Used
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
 | OpenCV | Webcam access and image processing |
-| NumPy | Numerical operations |
-| MediaPipe | Hand landmark detection through HandTrackingModule |
-| AutoPy | Mouse automation |
-| Time | FPS calculation |
+| MediaPipe | Hand landmark detection |
+| NumPy | Coordinate interpolation |
+| AutoPy | Mouse movement and clicking |
 
----
-
-# 🎓 3. Learning Roadmap (Before Starting the Project)
-
-If you are teaching this project to students, follow these steps in order.
-
-### Step 1: Understand the Fundamentals
-
-Before writing the main code, students should understand:
-
-1. Python basics and importing modules.
-2. OpenCV fundamentals.
-3. Accessing a webcam using `cv2.VideoCapture()`.
-4. Image dimensions and coordinate systems.
-5. Hand detection and landmark identification.
-6. Basic mouse automation.
-
-### Step 2: Install Python Libraries
-
-Install the required dependencies:
-
-```bash
-pip install opencv-python numpy autopy
-```
-
-Install MediaPipe if your hand-tracking module uses it:
-
-```bash
-pip install mediapipe
-```
-
-**Note:** MediaPipe and Python version compatibility can vary. Use a supported Python version for your chosen MediaPipe implementation.
-
-### Step 3: Create the Project Structure
-
-Create a project directory:
+## 📁 Project Structure
 
 ```text
-VirtualMouse/
+Virtual-Mouse/
 │
 ├── HandTrackingModule.py
 ├── VirtualMouse.py
-├── README.md
-│
-└── requirements.txt
+├── hand_landmarker.task
+├── requirements.txt
+└── README.md
 ```
 
-- `HandTrackingModule.py`: Handles hand detection and landmark extraction.
-- `VirtualMouse.py`: Contains the main virtual mouse logic.
-- `requirements.txt`: Stores project dependencies.
-- `README.md`: Project documentation.
+### File Description
 
-### Step 4: Test Webcam Access
+- **HandTrackingModule.py:** Handles hand detection, landmark extraction, finger recognition, distance calculation, and visualization.
+- **VirtualMouse.py:** Implements gesture-based mouse movement and clicking.
+- **hand_landmarker.task:** Pre-trained MediaPipe Hand Landmarker model.
+- **requirements.txt:** Contains the required Python dependencies.
 
-Before implementing hand tracking, make sure the webcam works.
+## ⚙️ How It Works
 
-```python
-import cv2
+The project follows a computer vision pipeline to convert hand gestures into mouse actions.
 
-cap = cv2.VideoCapture(0)
+### 1. Webcam Initialization
 
-while True:
-    success, img = cap.read()
+OpenCV captures live video from the webcam. Each frame is processed to identify hand movements.
 
-    if not success:
-        print("Failed to access webcam")
-        break
+### 2. Hand Detection
 
-    cv2.imshow("Webcam Test", img)
+MediaPipe Hand Landmarker detects the hand and identifies 21 landmarks.
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
+Each landmark provides normalized X, Y, and Z coordinates.
 
-cap.release()
-cv2.destroyAllWindows()
-```
+### 3. Finger Recognition
 
-### Step 5: Understand Hand Landmarks
+The system checks which fingers are raised using landmark positions.
 
-Learn how hand tracking identifies 21 landmarks.
+The finger detection output follows this order:
 
-Important landmarks:
+- Thumb
+- Index
+- Middle
+- Ring
+- Pinky
 
-| Landmark ID | Finger |
+A value of `1` represents an extended finger, while `0` represents a folded finger.
+
+### 4. Gesture-Based Cursor Movement
+
+The index fingertip is used as the cursor control point.
+
+When only the index finger is raised, the system enters mouse movement mode.
+
+### 5. Frame Reduction
+
+An active region is created inside the webcam frame.
+
+This reduces the effective movement area and helps users control the cursor more comfortably.
+
+### 6. Coordinate Mapping
+
+The webcam coordinates are mapped to the computer screen coordinates using NumPy interpolation.
+
+This allows hand movements inside the active region to correspond to cursor movements across the screen.
+
+### 7. Cursor Smoothening
+
+A smoothening factor is applied to reduce sudden cursor movements.
+
+Instead of directly using the latest detected position, the system gradually updates the cursor position using previous and current coordinates.
+
+### 8. Gesture-Based Clicking
+
+When both the index and middle fingers are raised, the system enters clicking mode.
+
+It calculates the Euclidean distance between their fingertips.
+
+When the distance falls below a defined threshold, the gesture is interpreted as a mouse click.
+
+### 9. Performance Monitoring
+
+The project calculates and displays Frames Per Second (FPS) to monitor real-time processing performance.
+
+## 📦 Installation
+
+### Prerequisites
+
+- Python installed on your computer
+- Working webcam
+- Mouse and screen access permissions
+- Compatible versions of MediaPipe and AutoPy
+
+### Install Dependencies
+
+Install the required packages listed in `requirements.txt`.
+
+The main dependencies are:
+
+- opencv-python
+- mediapipe
+- numpy
+- autopy
+
+### Download the MediaPipe Model
+
+Download the official Hand Landmarker model file:
+
+[MediaPipe Hand Landmarker Documentation](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)
+
+Place `hand_landmarker.task` in the project directory.
+
+### Run the Project
+
+Launch the Virtual Mouse application using your Python environment.
+
+Make sure the webcam is connected and accessible.
+
+Press **Q** to exit the webcam window.
+
+## 🎮 Gesture Controls
+
+| Hand Gesture | Action |
 |---|---|
-| 4 | Thumb tip |
-| 8 | Index finger tip |
-| 12 | Middle finger tip |
-| 16 | Ring finger tip |
-| 20 | Pinky tip |
+| Only Index Finger Up | Move Mouse Cursor |
+| Index + Middle Finger Up | Enter Clicking Mode |
+| Bring Index and Middle Fingers Close | Trigger Mouse Click |
 
-For this project, the index and middle finger tips are particularly important.
+*Note: The clicking gesture should be implemented with a click threshold and debounce logic to prevent repeated clicks while fingers remain close.*
 
-### Step 6: Test HandTrackingModule
+## 📚 Key Concepts Learned
 
-Before integrating mouse controls, test whether the hand-tracking module can:
+This project explores several important concepts in Computer Vision and Python programming:
 
-- Detect a hand.
-- Identify all 21 landmarks.
-- Return the index finger tip coordinates.
-- Return the middle finger tip coordinates.
-- Identify which fingers are raised.
+- Image acquisition using OpenCV
+- Hand tracking using MediaPipe
+- Landmark detection and coordinate systems
+- Gesture recognition
+- Image coordinate to screen coordinate mapping
+- NumPy interpolation
+- Euclidean distance calculation
+- Cursor smoothening
+- Real-time video processing
+- FPS calculation
+- Python classes and modular programming
 
-### Step 7: Integrate Mouse Automation
+## 🔮 Future Improvements
 
-Once hand tracking works, integrate AutoPy to move the cursor and perform clicks.
+- Add double-click functionality.
+- Add drag-and-drop support.
+- Implement scroll gestures.
+- Improve thumb detection for different hand orientations.
+- Add gesture customization.
+- Improve cursor calibration.
+- Add more robust click detection and debounce logic.
+- Explore voice commands alongside hand gestures.
 
----
+## 🎯 Learning Objective
 
-# ⚙️ 4. Project Configuration
+The main objective of this project is to understand how computer vision can be used to build real-world human-computer interaction applications.
 
-The webcam resolution is configured using:
-
-```python
-wCam, hCam = 640, 480
-
-cap = cv2.VideoCapture(0)
-cap.set(3, wCam)
-cap.set(4, hCam)
-```
-
-| Variable | Description |
-|---|---|
-| `wCam` | Webcam width |
-| `hCam` | Webcam height |
-| `cap` | Webcam capture object |
-| `pTime` | Previous frame timestamp |
-
----
-
-# 🧠 5. Working Principle
-
-The project follows these planned steps:
-
-1. Capture a frame from the webcam.
-2. Detect the hand using the hand-tracking module.
-3. Extract the index and middle finger landmarks.
-4. Identify which fingers are raised.
-5. Activate mouse movement when only the index finger is raised.
-6. Convert camera coordinates into screen coordinates.
-7. Apply smoothing to reduce cursor jitter.
-8. Move the mouse pointer using AutoPy.
-9. Activate clicking mode when both index and middle fingers are raised.
-10. Calculate the distance between the two fingertips.
-11. Perform a click when the distance falls below a defined threshold.
-12. Display the processed webcam feed with FPS.
-
-
-
-# 📐 6. Important Concepts to Teach
-
-### A. Coordinate Mapping
-
-The webcam frame and computer screen have different resolutions.
-
-Students need to understand how to map finger coordinates from the camera frame to screen coordinates.
-
-### B. Smoothing
-
-Directly mapping finger movement to mouse movement can produce jitter.
-
-A smoothing algorithm can reduce unwanted cursor movement.
-
-### C. Euclidean Distance
-
-To detect clicking gestures, calculate the distance between the index and middle fingertips.
-
-Formula:
-
-\[
-d = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
-\]
-
-### D. FPS Calculation
-
-FPS measures how many frames are processed per second.
-
-\[
-FPS = \frac{1}{CurrentTime-PreviousTime}
-\]
-
----
-
-# 🚀 8. Future Improvements
-
-- [ ] Implement real-time hand detection.
-- [ ] Implement index finger mouse movement.
-- [ ] Add coordinate mapping.
-- [ ] Implement cursor smoothing.
-- [ ] Add left-click functionality.
-- [ ] Add right-click functionality.
-- [ ] Add drag-and-drop support.
-- [ ] Add scrolling gestures.
-- [ ] Add gesture-based keyboard shortcuts.
-- [ ] Improve performance and responsiveness.
-
----
-
-# 📚 9. Learning Outcomes
-
-After completing this project, students should understand:
-
-- Real-time computer vision.
-- Hand landmark detection.
-- Image coordinate systems.
-- Gesture recognition.
-- Mouse automation using Python.
-- Distance calculation.
-- FPS measurement.
-- Integration of multiple Python libraries.
-
----
+It also demonstrates how individual concepts such as hand tracking, coordinate mapping, gesture recognition, and mouse automation can be combined into a single application.
 
 ## 👨‍💻 Author
 
 **Mrinal Devnath**
 
-Computer Vision | AI/ML | Python Developer
+B.Tech CSE (AI & ML) Student | Computer Vision & AI/ML Enthusiast
+
+- GitHub: [Mrinal7862](https://github.com/Mrinal7862)
 
 ---
 
-⭐ If you find this project useful for learning computer vision, consider giving the repository a star!
+⭐ If you find this project useful for learning Computer Vision, consider giving the repository a star!
+
+**Built with Python and Computer Vision.**
