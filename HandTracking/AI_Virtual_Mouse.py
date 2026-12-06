@@ -7,7 +7,7 @@ import autopy
 # vars
 wCam, hCam = 640, 480
 frameR = 100 # Frame Reduction
-smoothening  = 5
+smoothening  = 7
 
 pTime = 0
 plocX, plocY = 0, 0
@@ -57,9 +57,12 @@ while True:
             y3 = np.interp(y1, (frameR, hCam-frameR), (0, hScr))
 
             # 6. Smoothen Values
+            clocX = plocX + (x3 - plocX) / smoothening
+            clocY = plocY + (y3 - plocY) / smoothening
 
             # 7. Move Mouse
-            autopy.mouse.move(wScr-x3, y3) # wScr-x3 flipping
+            # prev> autopy.mouse.move(wScr-x3, y3) # wScr-x3 flipping
+            autopy.mouse.move(wScr-clocX, clocY) #new> wScr-x3 flipping
             cv2.circle(
                 img,
                 (x1, y1),
@@ -67,6 +70,8 @@ while True:
                 (255, 0, 255),
                 cv2.FILLED
             )
+
+            plocX, plocY = clocX, clocY
 
         # 8. Both Index and Middle are up :  clicking mode
         if fingers[1] == 1 and fingers[2] == 1:
