@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="92927992-49e4-4329-890a-c521a1f9212c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/MultiHandTracking/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -74,7 +75,7 @@
       <recent name="C:\Users\dell\OneDrive\Desktop\MyL\CVPjs\HandTracking" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.HandTrackingMin">
+  <component name="RunManager">
     <configuration name="HandTrackingMin" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="CVPjs" />
       <option name="ENV_FILES" value="" />

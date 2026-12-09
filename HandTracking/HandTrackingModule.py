@@ -3,6 +3,10 @@ import mediapipe as mp
 import time
 import math
 import numpy as np
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "hand_landmarker.task")
 
 
 class handDetector:
@@ -24,7 +28,7 @@ class handDetector:
         max_hands=2,
         detectionCon=0.5,
         trackCon=0.5,
-        modelPath="hand_landmarker.task"
+        modelPath=MODEL_PATH
     ):
 
         self.maxHands = max_hands
@@ -69,50 +73,101 @@ class handDetector:
         self.wristRadius = 4
 
     # Step 3: Detect hands from the input image
-    def findHands(self, img, draw=True, drawBox=False):
+    # Step 3: Detect hands from the input image
 
-        # Convert BGR image to RGB
+    def findHands(self, img, draw=True, drawBox=False, flipType=True):
+
+        # Flip image if required
+        if flipType:
+            img = cv2.flip(img, 1)
+
+        # Convert BGR to RGB
         imgRGB = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
-        # Convert image into MediaPipe format
+        # Convert image to MediaPipe format
         mpImage = mp.Image(
             image_format=mp.ImageFormat.SRGB,
             data=imgRGB
         )
 
-        # Generate increasing timestamp in milliseconds
+        # Generate timestamp
         self.timestamp = max(
             self.timestamp + 1,
             int(time.time() * 1000)
         )
 
-        # Perform hand detection
+        # Detect hands
         self.results = self.detector.detect_for_video(
             mpImage,
             self.timestamp
         )
 
-        # Check if hands are detected
+        hands = []
+
         if self.results.hand_landmarks:
 
-            for hand_landmarks in self.results.hand_landmarks:
+            for handNo, hand_landmarks in enumerate(self.results.hand_landmarks):
 
+                h, w, _ = img.shape
+
+                # Extract landmark coordinates
+                lmList = []
+
+                for id, lm in enumerate(hand_landmarks):
+                    cx = int(lm.x * w)
+                    cy = int(lm.y * h)
+
+                    lmList.append([id, cx, cy, lm.z])
+
+                # Calculate bounding box
+                xList = [lm[1] for lm in lmList]
+                yList = [lm[2] for lm in lmList]
+
+                xMin, xMax = min(xList), max(xList)
+                yMin, yMax = min(yList), max(yList)
+
+                bbox = (
+                    xMin,
+                    yMin,
+                    xMax - xMin,
+                    yMax - yMin
+                )
+
+                # Calculate hand center
+                cx = (xMin + xMax) // 2
+                cy = (yMin + yMax) // 2
+
+                # Get handedness classification
+                handType = self.results.handedness[handNo][0].category_name
+
+                # Create hand dictionary
+                handInfo = {
+                    "lmList": lmList,
+                    "bbox": bbox,
+                    "center": (cx, cy),
+                    "type": handType
+                }
+
+                hands.append(handInfo)
+
+                # Draw hand visualization
                 if draw:
-
-                    # Draw hand skeleton
                     self.connectPoints(img, hand_landmarks)
-
-                    # Draw landmark points
                     self.drawLandmarks(img, hand_landmarks)
-
-                    # Highlight wrist
                     self.drawWrist(img, hand_landmarks)
 
-                    # Draw bounding box if enabled
                     if drawBox:
                         self.drawBox(img, hand_landmarks)
 
-        return img
+                    cv2.rectangle(
+                        img,
+                        (xMin - 10, yMin - 10),
+                        (xMax + 10, yMax + 10),
+                        self.dotColor,
+                        1
+                    )
+
+        return hands, img
 
     # Step 4: Draw hand skeleton connections
     def connectPoints(self, img, hand_landmarks):
@@ -224,31 +279,34 @@ class handDetector:
         return lmList
 
     # Step 9: Detect which fingers are up
-    def fingersUp(self, handNo=0):
+
+    def fingersUp(self, hand):
+
+        # Accept either hand dictionary or hand index
+        if isinstance(hand, dict):
+            lmList = hand["lmList"]
+            handType = hand["type"]
+
+        else:
+            lmList = self.findPosition(handNo=hand)
+            if not lmList:
+                return [0, 0, 0, 0, 0]
+
+            handType = self.results.handedness[hand][0].category_name
 
         fingers = []
 
-        if not self.results or not self.results.hand_landmarks:
-            return fingers
-
-        if not (0 <= handNo < len(self.results.hand_landmarks)):
-            return fingers
-
-        lmList = self.results.hand_landmarks[handNo]
-
-        # Detect thumb using X coordinates
-        if lmList[4].x > lmList[3].x:
-            fingers.append(1)
+        # Thumb
+        if handType == "Right":
+            fingers.append(1 if lmList[4][1] < lmList[3][1] else 0)
         else:
-            fingers.append(0)
+            fingers.append(1 if lmList[4][1] > lmList[3][1] else 0)
 
-        # Detect other fingers using Y coordinates
-        tipIds = [8, 12, 16, 20]
+        # Other four fingers
+        tips = [8, 12, 16, 20]
 
-        for tipId in tipIds:
-
-            # Compare fingertip with its PIP joint
-            if lmList[tipId].y < lmList[tipId - 2].y:
+        for tip in tips:
+            if lmList[tip][2] < lmList[tip - 2][2]:
                 fingers.append(1)
             else:
                 fingers.append(0)
@@ -256,44 +314,32 @@ class handDetector:
         return fingers
 
     # Step 10: Calculate distance between two landmarks
-    def findDistance(self, p1, p2, img=None, handNo=0, draw=True):
+    def findDistance(self, p1, p2, img, handNo=0, draw=True, hand2=None):
 
-        if img is None:
-            return 0, None, img
+        # Get first hand landmarks
+        if isinstance(p1, int) and isinstance(p2, int):
+            lmList1 = self.findPosition(img, handNo=handNo)
+            lmList2 = hand2["lmList"] if hand2 else lmList1
 
-        lmList = self.findPosition(img, handNo)
+            if hand2 is None:
+                id1, id2 = p1, p2
+            else:
+                id1, id2 = p1, p2
 
-        if not lmList:
-            return 0, None, img
+            if id1 >= len(lmList1) or id2 >= len(lmList2):
+                return 0, img, []
 
-        if not (0 <= p1 < len(lmList) and 0 <= p2 < len(lmList)):
-            return 0, None, img
+            x1, y1 = lmList1[id1][1:3]
+            x2, y2 = lmList2[id2][1:3]
 
-        # Extract X and Y coordinates
-        x1, y1 = lmList[p1][1], lmList[p1][2]
-        x2, y2 = lmList[p2][1], lmList[p2][2]
-
-        # Calculate Euclidean distance
+        # Calculate distance
         length = math.hypot(x2 - x1, y2 - y1)
 
-        # Calculate midpoint
-        cx = (x1 + x2) // 2
-        cy = (y1 + y2) // 2
+        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
 
         if draw:
-
-            cv2.line(
-                img,
-                (x1, y1),
-                (x2, y2),
-                (255, 255, 255),
-                2,
-                cv2.LINE_AA
-            )
-
-            cv2.circle(img, (x1, y1), 5, (255, 0, 255), cv2.FILLED)
-            cv2.circle(img, (x2, y2), 5, (255, 0, 255), cv2.FILLED)
-            cv2.circle(img, (cx, cy), 6, (255, 0, 255), cv2.FILLED, cv2.LINE_AA)
+            cv2.line(img, (x1, y1), (x2, y2), self.lineColor, 2)
+            cv2.circle(img, (cx, cy), 5, self.dotColor, cv2.FILLED)
 
         return length, img, [x1, y1, x2, y2, cx, cy]
 
