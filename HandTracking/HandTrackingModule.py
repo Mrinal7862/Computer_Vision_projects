@@ -73,7 +73,6 @@ class handDetector:
         self.wristRadius = 4
 
     # Step 3: Detect hands from the input image
-    # Step 3: Detect hands from the input image
 
     def findHands(self, img, draw=True, drawBox=False, flipType=True):
 
@@ -297,10 +296,24 @@ class handDetector:
         fingers = []
 
         # Thumb
-        if handType == "Right":
-            fingers.append(1 if lmList[4][1] < lmList[3][1] else 0)
-        else:
-            fingers.append(1 if lmList[4][1] > lmList[3][1] else 0)
+
+        # Thumb detection (orientation independent)
+        thumb_tip = lmList[4][1:3]
+        thumb_ip = lmList[3][1:3]
+        index_mcp = lmList[5][1:3]
+
+        tip_dist = math.hypot(
+            thumb_tip[0] - index_mcp[0],
+            thumb_tip[1] - index_mcp[1]
+        )
+
+        ip_dist = math.hypot(
+            thumb_ip[0] - index_mcp[0],
+            thumb_ip[1] - index_mcp[1]
+        )
+
+        fingers.append(1 if tip_dist > ip_dist * 1.15 else 0)
+
 
         # Other four fingers
         tips = [8, 12, 16, 20]

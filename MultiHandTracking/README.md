@@ -251,7 +251,7 @@ Where `info` contains:
 Execute the main Python file:
 
 ```bash
-python main.py
+python TwoHandTracking.py
 ```
 
 The webcam will start detecting hands and displaying their landmarks.
